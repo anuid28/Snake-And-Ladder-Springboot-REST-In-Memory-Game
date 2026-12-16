@@ -64,14 +64,28 @@ $( document ).ready(function() {
 });
 
     $("#newGame").click(function() {
+    if(validatePlayerName()) {
+   let payload = {
+      data: {
+        playerNames: playerNameValues
+      }
+    };
+
+    let jsonRequest = JSON.stringify(payload);
+
+alert(jsonRequest);
+  console.log(jsonRequest);
+   // return false;
     var elem = document.getElementById("body");
     enterFullScreen(elem);
         $(".allImg").hide();
-        $("#message").html(" ").removeClass("messageText");
+        $("#message").text("").removeClass("messageText");
         $.ajax({
-            type: "GET",
+            type: "POST",
             url: "/Game/startNewGame",
-            // data: data,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            data: jsonRequest,
             success: function(result){
                 const boardBox = result.gameBoard.board;
                 const snakeLadder =result.snakeAndLadder.snakeAndLadderPointer
@@ -84,15 +98,100 @@ $( document ).ready(function() {
                 $("#throwDice").show();
 
             },
-            dataType: "json"
+            error: function (xhr, status, error) {
+                console.error("Request failed:", error);
+            }
+
         });
+        }
+    });
+
+    $("#btn_addPlayer").click(function() {
+    //console.log("hrre";)
+    //alert("here");
+        if(($("li.allPlayer").length)==4) {
+    //alert("in if");
+    $("#message")
+       .stop(true, true)
+       .hide()
+       .addClass("redActive")
+       .text("Max 4 player can play")
+       .fadeIn("slow")
+       .delay(2000)
+       .fadeOut();
+
+}else {
+//alert("in else");
+
+ $("#message").stop(true, true).removeClass("redActive").text("");
+
+    $("#players").append('<li class="allPlayer"><span style="display: flex; align-items: center; gap: 6px;"><input type="text" style="width: 35%;" class="form-control input-sm" name="playerName[]" placeholder="PlayerName"  value=""/><button type="button" class="link-button" onclick="removeMe(this);">-</button></span></li>');
+
+
+
+
+    }
+
+
+
+
+
     });
 
 
 });
 
+function removeMe(elem) {
+    $(elem).closest(".allPlayer").remove();
+}
+
 function getTimestampInSeconds () {
   return Math.floor(Date.now() / 1000)
+}
+
+let playerNameValues=new Array();
+function validatePlayerName() {
+    let isValid = true;
+
+    // Regular expression: Alphanumeric only, no spaces, between 3 and 6 characters
+    const usernameRegex = /^[a-zA-Z0-9]{3,6}$/;
+   // let playerNameValues = Array.from(document.getElementsByName('items[]'), input => input.value);
+
+    playerNameValues=[];
+    $('input[name="playerName[]"]').each(function() {
+        const playerNameValue = $(this).val().trim(); // Trims outer spaces if any
+
+
+        // Check if value matches the regex pattern
+        if (!usernameRegex.test(playerNameValue)) {
+            isValid = false;
+
+            // Optional: Visual cue for errors
+            $(this).css('border-color', 'red');
+            //console.log(`Validation failed for value: "${value}"`);
+        } else {
+            // Optional: Reset style if valid
+
+            if (!playerNameValues.includes(playerNameValue)) {
+                        playerNameValues.push(playerNameValue);
+                        $(this).css('border-color', '');
+                    } else {
+                        isValid = false;
+                        $(this).css('border-color', 'red');
+                    }
+            //$(this).css('border-color', '');
+        }
+
+    });
+    if(!isValid){
+    //alert("Player names must be alphanumeric with min length 3 and max length 6 ");
+    $("#message").addClass("redActive").show().text("Player names must be unique, alphanumeric with min length 3 and max length 6");
+    }else {
+    $("#message").removeClass("redActive").text("");
+
+    }
+
+    return isValid;
 }
 
 function loadBoard(boardBox) {

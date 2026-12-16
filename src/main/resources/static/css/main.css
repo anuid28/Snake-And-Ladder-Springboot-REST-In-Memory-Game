@@ -277,6 +277,19 @@ position: absolute;
     top: 66.465px;
     left: 183.764px;
 }
+.link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .link-button:hover {
+    text-decoration: none;
+  }
 
 
 

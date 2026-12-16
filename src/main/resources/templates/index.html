@@ -9,7 +9,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
 
-    <link th:href="@{/css/main.css}" rel="stylesheet" />
+    <link th:href="@{/css/main.css}" rel="stylesheet"/>
     <script type="text/javascript" th:src="@{/js/Board.js}"></script>
 </head>
 <body id="body">
@@ -17,15 +17,27 @@
 <div class="container-fluid">
     <div class="row content">
         <div class="col-sm-3 sidenav">
-            <span id="playersTitle" style="display:none;">   <h4>Players</h4></span>
-            <ul class="nav nav-pills nav-stacked" id ="players">
+            <span id="playersTitle" style="display:block;">  <h4>Player Names <button
+                    class="link-button" id="btn_addPlayer">+</button></h4></span>
+            <ul class="nav nav-pills nav-stacked" id="players">
+                <li class="allPlayer">
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                        <input type="text" style="width: 35%;" class="form-control input-sm" name="playerName[]" placeholder="PlayerName"  value=""/>
+                    </span>
+                </li>
+                <li class="allPlayer">
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                        <input type="text" style="width: 35%;" class="form-control input-sm" name="playerName[]" placeholder="PlayerName" value=""/>
+                    </span>
+                </li>
 
             </ul>
-            <br />
+            <br/>
             <div id="message" class=""></div>
 
             <br>
-            <button type="button" style="display:none;" class="btn btn-success" id="throwDice"> Throw Dice </button> <button type="button" class="btn btn-success" id="newGame">New Game </button>
+            <button type="button" style="display:none;" class="btn btn-success" id="throwDice"> Throw Dice</button>
+            <button type="button" class="btn btn-success" id="newGame">New Game</button>
             <br>
             <div id="diceLoading" style="display:none;"><img th:src="@{/images/dice.gif}"/></div>
             <div id="diceOutcome">
@@ -37,8 +49,10 @@
                 <img class="allImg" id="dice_6" th:src="@{/images/6.png}"/>
 
             </div>
-            <div id="snakeImage" style="display:none;"> <img th:src="@{/images/snake.gif}" width="20" height="20" class="snakeLadderImg"/></div>
-            <div id="ladderImage" style="display:none;"> <img th:src="@{/images/ladder.gif}" width="20" height="20" class="snakeLadderImg"/></div>
+            <div id="snakeImage" style="display:none;"><img th:src="@{/images/snake.gif}" width="20" height="20"
+                                                            class="snakeLadderImg"/></div>
+            <div id="ladderImage" style="display:none;"><img th:src="@{/images/ladder.gif}" width="20" height="20"
+                                                             class="snakeLadderImg"/></div>
         </div>
 
         <div class="col-sm-9">
