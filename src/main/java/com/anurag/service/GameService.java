@@ -34,7 +34,7 @@ public class GameService {
 
     }
 
-    public NewGame loadGame() {
+    public NewGame loadGame(List<String> playerNames) {
         this.presetForLoadGame();
         NewGame newGame = new NewGame();
 
@@ -47,7 +47,7 @@ public class GameService {
         newGame.setSnakeAndLadder(snakeAndLadderObj);
 
         Players players = new Players();
-        players.setPlayerList();
+        players.setPlayerList(playerNames);
         newGame.setPlayers(players);
 
         this.setPlayers(players);

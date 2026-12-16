@@ -73,8 +73,8 @@ $( document ).ready(function() {
 
     let jsonRequest = JSON.stringify(payload);
 
-alert(jsonRequest);
-  console.log(jsonRequest);
+//alert(jsonRequest);
+  //console.log(jsonRequest);
    // return false;
     var elem = document.getElementById("body");
     enterFullScreen(elem);
