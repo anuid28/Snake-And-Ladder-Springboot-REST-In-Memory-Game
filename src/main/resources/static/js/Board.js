@@ -1,5 +1,6 @@
 $( document ).ready(function() {
     $(".allImg").hide();
+    $("#backToHome").hide();
 
     $("#throwDice").click(function() {
         $.ajax({
@@ -96,6 +97,9 @@ $( document ).ready(function() {
                 $("#newGameMessage").hide();
                 $("#playersTitle").show();
                 $("#throwDice").show();
+                $("#newGame").hide();
+                $("#backToHome").show();
+                $("#playersTitle").hide();
 
             },
             error: function (xhr, status, error) {
@@ -125,7 +129,7 @@ $( document ).ready(function() {
 
  $("#message").stop(true, true).removeClass("redActive").text("");
 
-    $("#players").append('<li class="allPlayer"><span style="display: flex; align-items: center; gap: 6px;"><input type="text" style="width: 35%;" class="form-control input-sm" name="playerName[]" placeholder="PlayerName"  value=""/><button type="button" class="link-button" onclick="removeMe(this);">-</button></span></li>');
+    $("#players").append('<li class="allPlayer"><span style="display: flex; align-items: center; gap: 6px;"><input type="text" style="width: 35%;" class="form-control input-sm" name="playerName[]" placeholder="PlayerName"  value="" minlength="3" maxlength="6" required/><button type="button" class="link-button" onclick="removeMe(this);">-</button></span></li>');
 
 
 

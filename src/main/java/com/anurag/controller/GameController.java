@@ -25,7 +25,7 @@ public class GameController {
     public ResponseEntity<NewGame> startNewGame(@RequestBody StartGameRequest request) {
         List<String> playerNames = request.getData().getPlayerNames();
         NewGame newGame = gameService.loadGame(playerNames);
-        return new ResponseEntity<>(newGame, HttpStatus.OK);
+        return new ResponseEntity<NewGame>(newGame, HttpStatus.OK);
     }
 
     @GetMapping("/nextMove")

@@ -22,12 +22,12 @@
             <ul class="nav nav-pills nav-stacked" id="players">
                 <li class="allPlayer">
                     <span style="display: flex; align-items: center; gap: 6px;">
-                        <input type="text" style="width: 35%;" class="form-control input-sm" name="playerName[]" placeholder="PlayerName"  value=""/>
+                        <input type="text" style="width: 35%;"  class="form-control input-sm" name="playerName[]" placeholder="PlayerName"  value="" minlength="3" maxlength="6" required/>
                     </span>
                 </li>
                 <li class="allPlayer">
                     <span style="display: flex; align-items: center; gap: 6px;">
-                        <input type="text" style="width: 35%;" class="form-control input-sm" name="playerName[]" placeholder="PlayerName" value=""/>
+                        <input type="text" style="width: 35%;" class="form-control input-sm" name="playerName[]" placeholder="PlayerName" value="" minlength="3" maxlength="6" required/>
                     </span>
                 </li>
 
@@ -38,6 +38,7 @@
             <br>
             <button type="button" style="display:none;" class="btn btn-success" id="throwDice"> Throw Dice</button>
             <button type="button" class="btn btn-success" id="newGame">New Game</button>
+            <a href="/" id="backToHome">Back to home</a>
             <br>
             <div id="diceLoading" style="display:none;"><img th:src="@{/images/dice.gif}"/></div>
             <div id="diceOutcome">
