@@ -8,6 +8,7 @@ import java.util.HashMap;
 
 @Data
 public class NextMove {
+    String gameId;
     Players players;
     Player winner;
     int currentPlayerTurn;

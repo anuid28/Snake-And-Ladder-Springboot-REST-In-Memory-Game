@@ -1,12 +1,30 @@
 $( document ).ready(function() {
     $(".allImg").hide();
-    $("#backToHome").hide();
+    $("#abandon").hide();
+
+
+
 
     $("#throwDice").click(function() {
+    const currentGameId = localStorage.getItem('gameId');
+    if (!currentGameId) {
+        $("#message").stop(true, true).addClass("redActive").text("No active game found. Please start a new game.");
+        return ;
+    }
+
+    let payload = {
+              data: {
+                gameId: currentGameId
+              }
+            };
+
+            let jsonRequest = JSON.stringify(payload);
         $.ajax({
-            type: "GET",
+            type: "POST",
             url: "/Game/nextMove",
-            // data: data,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            data: jsonRequest,
             beforeSend: function() {
              $("#throwDice").prop('disabled', true);
                 $("#diceLoading").show();
@@ -17,8 +35,9 @@ $( document ).ready(function() {
             success: function(result){
                 let winner = result.winner;
                 if(winner!=null){
-                    $("#message").html(winner.name + ' won the game. Please start new game.').addClass('messageText');
+                    $("#message").text(winner.name + ' won the game. Please start new game.').addClass('messageText');
                     $("#throwDice").hide();
+                    localStorage.removeItem('gameId');
                 }
                 let diceOutcome = result.diceOutcome;
                 let message = result.message;
@@ -27,7 +46,7 @@ $( document ).ready(function() {
                 let previousPositionOfCurrentPlayer =result.previousPositionOfCurrentPlayer;
                 let updatedPlayerList = result.players.playerList;
                 $("#liPlayer_"+currentPlayerTurn).addClass('active');
-                $("#message").html(message).addClass('messageText');
+                $("#message").text(message).addClass('messageText');
                 console.log("currentPlayerTurn= "+currentPlayerTurn);
                 console.log("nextPlayerTurn= "+nextPlayerTurn);
                 console.log("updatedPlayerList= "+JSON.stringify(updatedPlayerList));
@@ -50,7 +69,11 @@ $( document ).ready(function() {
 //                    },500
 //                );
             },
-            dataType: "json"
+            error: function (xhr, status, error) {
+                            console.error("Request failed:", error);
+                        }
+
+
        }).done(function(result) {
      //  var diceOutcome = result.diceOutcome;
       // alert(diceOutcome);
@@ -88,6 +111,8 @@ $( document ).ready(function() {
             dataType: "json",
             data: jsonRequest,
             success: function(result){
+            //console.log(result);
+                localStorage.setItem('gameId', result.gameId);
                 const boardBox = result.gameBoard.board;
                 const snakeLadder =result.snakeAndLadder.snakeAndLadderPointer
                 const playerList =result.players.playerList;
@@ -98,7 +123,7 @@ $( document ).ready(function() {
                 $("#playersTitle").show();
                 $("#throwDice").show();
                 $("#newGame").hide();
-                $("#backToHome").show();
+                $("#abandon").show();
                 $("#playersTitle").hide();
 
             },

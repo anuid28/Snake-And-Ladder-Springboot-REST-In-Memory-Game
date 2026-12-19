@@ -5,11 +5,11 @@ import com.anurag.entity.Players;
 import com.anurag.entity.SnakeAndLadder;
 import lombok.Data;
 
-import java.util.HashMap;
-
 @Data
 public class NewGame {
+    String gameId;
     GameBoard gameBoard;
     SnakeAndLadder snakeAndLadder;
     Players players;
+
 }

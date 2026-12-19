@@ -4,10 +4,12 @@ package com.anurag.service;
 import com.anurag.dto.NewGame;
 import com.anurag.dto.NextMove;
 import com.anurag.entity.*;
+import com.anurag.util.IdGenerator;
 import lombok.Data;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Data
 @Service
@@ -20,6 +22,7 @@ public class GameService {
     private int currentPlayerTurn = 0;
     private int nextPlayerTurn = 0;
     private int diceOutcome = 0;
+    private String gameId;
 
     private int currentPlayerCurrentPositionBeforeDiceThrow;
 
@@ -31,12 +34,15 @@ public class GameService {
         this.setCurrentPlayerCurrentPositionBeforeDiceThrow(0);
         this.setDiceOutcome(0);
         this.setWinner(null);
+        this.setGameId(null);
 
     }
 
     public NewGame loadGame(List<String> playerNames) {
         this.presetForLoadGame();
+        String uniqueGameId = IdGenerator.generateUuid();
         NewGame newGame = new NewGame();
+        newGame.setGameId(uniqueGameId);
 
         GameBoard gameBoard = new GameBoard();
         gameBoard.setBoard();
@@ -51,6 +57,7 @@ public class GameService {
         newGame.setPlayers(players);
 
         this.setPlayers(players);
+        this.setGameId(uniqueGameId);
         return newGame;
 
     }
@@ -67,13 +74,19 @@ public class GameService {
 
     }
 
-    public NextMove nextMove() {
+    public NextMove nextMove(String gameId) {
+        //validate game id
+        if (!Objects.equals(gameId, this.getGameId())) {
+            throw new IllegalArgumentException("Invalid or unknown gameId: " + gameId);
+        }
+
+
         this.setNextMoveObj(new NextMove());
         if (this.getWinner() != null) {
             String playerName = this.getWinner().getName();
             NextMove nextMove = this.getNextMoveObj();
             nextMove.setMessage(playerName + " already won the game.Please start a new game.");
-
+            nextMove.setGameId(null);
             nextMove.setPlayers(null);
             nextMove.setCurrentPlayerTurn(0);
             nextMove.setNextPlayerTurn(0);
@@ -168,6 +181,7 @@ public class GameService {
 
     private NextMove outputDto() {
         NextMove nextMove = this.getNextMoveObj();
+        nextMove.setGameId(this.getGameId());
         nextMove.setPlayers(this.getPlayers());
         nextMove.setCurrentPlayerTurn(this.getCurrentPlayerTurn() + 1);
         nextMove.setNextPlayerTurn(this.getNextPlayerTurn() + 1);

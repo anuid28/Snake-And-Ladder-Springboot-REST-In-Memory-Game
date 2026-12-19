@@ -3,8 +3,10 @@ package com.anurag.controller;
 
 import com.anurag.dto.NewGame;
 import com.anurag.dto.NextMove;
+import com.anurag.dto.NextMoveRequest;
 import com.anurag.dto.StartGameRequest;
 import com.anurag.service.GameService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,10 +30,11 @@ public class GameController {
         return new ResponseEntity<NewGame>(newGame, HttpStatus.OK);
     }
 
-    @GetMapping("/nextMove")
-    private ResponseEntity<?> nextMove() {
-        NextMove nextmove = gameService.nextMove();
-        return new ResponseEntity<NextMove>(nextmove, HttpStatus.OK);
+    @PostMapping("/nextMove")
+    public ResponseEntity<NextMove> nextMove(@Valid @RequestBody NextMoveRequest request) {
+        String gameId = request.getData().getGameId().trim();
+        NextMove nextmove = gameService.nextMove(gameId);
+        return ResponseEntity.ok(nextmove);
     }
 
 }

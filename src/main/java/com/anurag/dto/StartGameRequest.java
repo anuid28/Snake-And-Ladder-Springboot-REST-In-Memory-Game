@@ -5,10 +5,10 @@ import lombok.Data;
 import java.util.List;
 @Data
 public class StartGameRequest {
-    private GameData data;
+    private RequestData data;
 
     @Data
-    public static class GameData {
+    public static class RequestData {
         private List<String> playerNames;
     }
 }
